@@ -1,0 +1,1078 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hugeicons Icon Browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    
+:root {
+--bg: #f8fafc;            
+--panel: #ffffff;        
+--muted: #f3f4f6;         
+--muted-2: #e5e7eb;    
+--text: #0f172a;          
+--text-dim: #475569;      
+--primary: #22c55e;    
+--primary-600: #16a34a;   
+--accent: #38bdf8;      
+--danger: #ef4444;        
+--ring: rgba(56, 189, 248, .3);
+--shadow: 0 10px 20px rgba(2, 6, 23, .08);
+--radius: 10px;
+}
+
+html,
+body {
+	height: 100%;
+  overflow: hidden;
+	margin: 0;
+	background: linear-gradient(180deg, #ffffff, var(--bg) 55%);
+	color: var(--text);
+	font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+#app {
+	min-height: 95dvh;
+	max-height: 95dvh;
+	display: grid;
+	grid-template-rows: auto 1fr auto;
+	gap: 6px;
+	padding: 6px;
+}
+
+.topbar {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 6px;
+	background: linear-gradient(180deg, rgba(2, 6, 23, .02), rgba(2, 6, 23, .01));
+	border: 1px solid rgba(2, 6, 23, .08);
+	border-radius: var(--radius);
+	padding: 4px;
+	backdrop-filter: blur(6px);
+	box-shadow: var(--shadow);
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	font-weight: 700;
+	letter-spacing: .2px;
+}
+
+.brand .dot {
+	width: 10px;
+	height: 10px;
+	border-radius: 50%;
+	background: radial-gradient(circle at 40% 40%, var(--accent), var(--primary-600));
+	box-shadow: 0 0 0 4px rgba(56, 189, 248, .15), 0 0 18px rgba(34, 197, 94, .5) inset;
+}
+
+
+.toolbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.field {
+	position: relative;
+}
+
+
+input[type="search"],
+select,
+button,
+input[type="text"] {
+	width: 100%;
+	height: 40px;
+	border-radius: 10px;
+	border: 1px solid rgba(2, 6, 23, .12);
+	background: #ffffff;
+	color: var(--text);
+	padding: 0 6px;
+	outline: none;
+	transition: border-color .15s, box-shadow .15s, background .15s;
+}
+
+input::placeholder {
+	color: var(--text-dim);
+}
+
+input[type="search"]:focus,
+select:focus,
+input[type="text"]:focus {
+	border-color: var(--accent);
+	box-shadow: 0 0 0 3px var(--ring);
+	background: #ffffff;
+}
+
+.search-prefix {
+	position: absolute;
+	left: 10px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--text-dim);
+	pointer-events: none;
+	font-size: 13px;
+}
+
+.search-input {
+	padding-left: 28px !important;
+}
+
+.btn {
+	appearance: none;
+	cursor: pointer;
+	border: 1px solid rgba(56, 189, 248, .3);
+	background: linear-gradient(180deg, rgba(56, 189, 248, .15), rgba(56, 189, 248, .08));
+	color: var(--text);
+	padding: 0 6px;
+	height: 40px;
+	border-radius: 10px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 600;
+	transition: transform .04s ease, box-shadow .15s ease, background .15s ease;
+	box-shadow: 0 4px 12px rgba(56, 189, 248, .16);
+	white-space: nowrap;
+}
+
+.btn:hover {
+	box-shadow: 0 6px 16px rgba(56, 189, 248, .22);
+	background: linear-gradient(180deg, rgba(56, 189, 248, .22), rgba(56, 189, 248, .12));
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.btn.secondary {
+	background: #f8fafc;
+	border-color: rgba(2, 6, 23, .12);
+	box-shadow: none;
+}
+
+.btn.danger {
+	background: linear-gradient(180deg, rgba(239, 68, 68, .15), rgba(239, 68, 68, .08));
+	border-color: rgba(239, 68, 68, .35);
+	color: var(--text);
+	box-shadow: 0 4px 12px rgba(239, 68, 68, .16);
+}
+
+.statusbar {
+	display: flex;
+	align-items: center;
+  max-height: 24px;
+	justify-content: space-between;
+	gap: 12px;
+	font-size: 13px;
+	color: var(--text-dim);
+	padding: 4px 2px;
+}
+
+.statusbar .pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 2px 4px;
+	border: 1px solid rgba(2, 6, 23, .12);
+	border-radius: 999px;
+	background: #f8fafc;
+}
+
+.icon-grid {
+	width: 100%;
+	overflow: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 10px;
+	padding: 3px;
+	border: 1px dashed rgba(2, 6, 23, .12);
+	border-radius: var(--radius);
+	background: linear-gradient(180deg, rgba(2, 6, 23, .015), rgba(2, 6, 23, .01));
+}
+
+.card {
+	position: relative;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #ffffff, #f9fafb);
+	border: 1px solid rgba(2, 6, 23, .12);
+	padding: 5px;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	gap: 8px;
+	transition: transform .08s ease, box-shadow .2s ease, border-color .15s ease;
+	cursor: pointer;
+	min-height: 120px;
+	user-select: none;
+}
+
+.card:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 12px 28px rgba(2, 6, 23, .12);
+	border-color: rgba(56, 189, 248, .35);
+}
+
+.svg-wrap {
+	display: grid;
+	place-items: center;
+	background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, .08), rgba(2, 6, 23, 0) 60%);
+	border-radius: 10px;
+	min-height: 64px;
+	position: relative;
+	overflow: hidden;
+}
+
+.svg-wrap svg {
+	width: 48px;
+	height: 48px;
+	display: block;
+}
+
+.skeleton {
+	background: linear-gradient(90deg, rgba(2, 6, 23, .06), rgba(2, 6, 23, .03), rgba(2, 6, 23, .06));
+	background-size: 200% 100%;
+	animation: shimmer 1.2s infinite;
+	border-radius: 8px;
+	width: 56px;
+	height: 56px;
+}
+
+@keyframes shimmer {
+	0% {
+		background-position: 200% 0;
+	}
+
+	100% {
+		background-position: -200% 0;
+	}
+}
+
+.name {
+	font-size: 12px;
+	color: var(--text);
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+
+
+.card:hover .quick {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+.icbtn {
+	height: 30px;
+	padding: 0 4px;
+	border-radius: 8px;
+	border: 1px solid rgba(2, 6, 23, .12);
+	background: #f8fafc;
+	color: var(--text);
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.icbtn:hover {
+	border-color: var(--accent);
+	background: rgba(56, 189, 248, .08);
+}
+
+.pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 4px;
+	background: linear-gradient(180deg, rgba(2, 6, 23, .02), rgba(2, 6, 23, .01));
+	border: 1px solid rgba(2, 6, 23, .08);
+	border-radius: var(--radius);
+}
+
+.page-info {
+	font-size: 13px;
+	color: var(--text-dim);
+}
+
+.toast {
+	position: fixed;
+	left: 50%;
+	bottom: 16px;
+	transform: translateX(-50%);
+	background: rgba(255, 255, 255, .95);
+	border: 1px solid rgba(56, 189, 248, .35);
+	color: var(--text);
+	padding: 5px 7px;
+	border-radius: 999px;
+	font-size: 13px;
+	box-shadow: 0 8px 24px rgba(56, 189, 248, .18);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s, transform .2s;
+}
+
+.toast.show {
+	opacity: 1;
+	transform: translateX(-50%) translateY(-4px);
+}
+
+.overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0, 0, 0, .4);
+	display: none;
+	align-items: flex-end;
+	/* bottom sheet on small screens */
+	justify-content: center;
+	padding: 6px;
+	z-index: 50;
+}
+
+.overlay.show {
+	display: flex;
+}
+
+.drawer {
+	width: min(920px, 100%);
+	max-height: 90dvh;
+	background: #ffffff;
+	border: 1px solid rgba(2, 6, 23, .12);
+	border-radius: 14px;
+	padding: 7px;
+	box-shadow: var(--shadow);
+	overflow: auto;
+}
+
+.drawer-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid rgba(2, 6, 23, .1);
+}
+
+.drawer-body {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 14px;
+	padding-top: 5px;
+}
+
+.preview {
+	display: grid;
+	place-items: center;
+	border: 1px dashed rgba(2, 6, 23, .12);
+	border-radius: 12px;
+	padding: 8px;
+	min-height: 220px;
+	background: radial-gradient(ellipse at 40% 0%, rgba(34, 197, 94, .08), rgba(2, 6, 23, 0) 60%);
+}
+
+.preview svg {
+	width: 160px;
+	height: 160px;
+}
+
+.meta {
+	display: grid;
+	gap: 10px;
+	align-content: start;
+}
+
+.kv {
+	display: grid;
+	grid-template-columns: 120px 1fr;
+	gap: 8px;
+	font-size: 14px;
+}
+
+.hr {
+	height: 1px;
+	background: linear-gradient(90deg, rgba(2, 6, 23, 0), rgba(2, 6, 23, .12), rgba(2, 6, 23, 0));
+	border: 0;
+}
+
+.row {
+	display: flex;
+	gap: 8px;
+
+}
+
+/* Scrollable row for tags only */
+#metaTags {
+  display: flex;
+  flex-wrap: nowrap;          /* no wrap, so scroll instead */
+  overflow-x: auto;           /* horizontal scroll */
+  overflow-y: hidden;
+  gap: 6px;
+  padding: 6px 0;
+  scrollbar-width: thin;      
+  scrollbar-color: #94a3b8 transparent;
+}
+
+/* Webkit scrollbars */
+#metaTags::-webkit-scrollbar {
+  height: 6px;
+}
+#metaTags::-webkit-scrollbar-track {
+  background: transparent;
+}
+#metaTags::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 3px;
+}
+
+/* Stylish pill tags */
+.tag {
+  padding: 4px 10px;
+  background: #f8fafc;
+  border: 1px solid rgba(2, 6, 23, 0.12);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-dim, #374151);
+  white-space: nowrap;        /* prevent breaking inside */
+  transition: all 0.2s ease;
+}
+
+/* Hover / focus states */
+.tag:hover {
+  background: #e2e8f0;
+  border-color: rgba(2,6,23,0.2);
+  color: #111827;
+  cursor: pointer;
+}
+.settings {
+	position: fixed;
+	top: 12px;
+	right: 12px;
+	z-index: 60;
+}
+
+.panel {
+	display: none;
+	position: fixed;
+	top: 56px;
+	right: 12px;
+	width: min(420px, 90vw);
+	background: #ffffff;
+	border: 1px solid rgba(2, 6, 23, .12);
+	border-radius: 12px;
+	box-shadow: var(--shadow);
+	padding: 6px;
+	z-index: 60;
+}
+
+.panel.show {
+	display: block;
+}
+
+.panel h4 {
+	margin: 0 0 8px;
+}
+
+.panel .grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 8px;
+}
+
+.hint {
+	font-size: 12px;
+	color: var(--text-dim);
+}
+.controls {
+  display: grid;
+  grid-template-columns: 1fr minmax(120px, 160px) minmax(120px, 160px) minmax(70px, 90px) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Make search field always span full width */
+.controls .field {
+  grid-column: 1 / -1; /* first row, full width */
+}
+
+/* More compact per-page select */
+#perPageSelect {
+  width: 70px;
+  padding: 2px 4px;
+}
+
+/* Responsive tweak for tablets */
+@media (max-width: 920px) {
+  .controls {
+    grid-template-columns: minmax(140px, 1fr) minmax(120px, 1fr) minmax(70px, 90px) auto;
+  }
+}
+
+/* On small screens keep layout but tighter */
+@media (max-width: 640px) {
+  .controls {
+    grid-template-columns: 1fr 1fr auto auto; /* one row for others */
+    gap: 4px;
+  }
+
+  .controls .field {
+    grid-column: 1 / -1; /* search always on its own row */
+  }
+
+  #perPageSelect {
+    width: 60px;
+  }
+}
+  </style>
+  
+</head>
+<body>
+  <div id="app" role="application" aria-label="Hugeicons Icon Browser">
+    <div class="topbar">
+      <div class="controls">
+        <div class="field" title="Search by name or tags">
+          <span class="search-prefix">⌕</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="Search icons (e.g., arrow, home, user)..." autocomplete="off" />
+        </div>
+        <select id="categorySelect"  class="compact" title="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+        <select id="styleSelect" class="compact"  title="Icon style">
+          <option value="stroke-rounded">Stroke Rounded</option>
+          <option value="stroke-sharp">Stroke Sharp</option>
+          <option value="stroke-standard">Stroke Standard</option>
+
+          <option value="solid-rounded">Solid Rounded</option>
+          <option value="solid-sharp">Solid Sharp</option>
+          <option value="solid-standard">Solid Standard</option>
+
+          <option value="bulk-rounded">Bulk Rounded</option>
+          <option value="duotone-rounded">Duotone Rounded</option>
+          <option value="twotone-rounded">Twotone Rounded</option>
+        </select>
+        <select id="perPageSelect" class="compact"  title="Per page">
+          <option value="24">24</option>
+          <option value="48" selected>48</option>
+          <option value="96">96</option>
+        </select>
+        <div class="toolbar">
+          <button id="settingsBtn" class="btn secondary" title="Settings">Settings</button>
+        </div>
+      </div>
+    </div>
+    <div class="statusbar" id="statusbars">
+  <div class="pill" id="statusText">Ready</div>
+</div>
+
+<div id="grid" class="icon-grid" aria-live="polite" aria-busy="false"></div>
+
+<div class="pagination" >
+  <div class="row" id="pages">
+    <button id="prevBtn" class="btn secondary">← Prev</button>
+    <button id="nextBtn" class="btn">Next →</button>
+  </div>
+  <div class="page-info" id="pageInfo">Page 1 of 1</div>
+        
+</div>
+
+  </div>  <!-- Settings panel -->  
+  <div class="settings">
+    <!-- anchor for z-index -->
+  </div>
+  <div id="settingsPanel" class="panel" role="dialog" aria-modal="false" aria-labelledby="settingsTitle">
+    <h4 id="settingsTitle">Settings</h4>
+    <div class="grid">
+      <label>
+        <div class="hint">API Base URL</div>
+        <input id="baseUrl" type="text" placeholder="https://api.hugeicons.com" />
+      </label>
+      <label>
+        <div class="hint">x-api-key</div>
+        <input id="apiKey" type="text" placeholder="Your API Key" />
+      </label>
+      <div class="row">
+        <button id="saveSettings" class="btn">Save</button>
+        <button id="resetSettings" class="btn danger">Reset</button>
+      </div>
+    </div>
+  </div>  <!-- Details Drawer -->  <div id="overlay" class="overlay" aria-hidden="true">
+    <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <strong id="drawerTitle">Icon</strong>
+          <span id="drawerStyle" class="tag"></span>
+        </div>
+        <div class="row">
+          <button id="closeDrawerBtn" class="btn danger">Close</button>
+        </div>
+      </div>
+      <div class="drawer-body">
+        <div class="preview" id="drawerPreview" aria-label="Icon preview">
+          <div class="skeleton" style="width:160px;height:160px;border-radius:16px;"></div>
+        </div>
+        <div class="meta">
+          <div class="kv">
+            <div class="hint">Name</div>
+            <div id="metaName">—</div>
+          </div>
+          <div class="kv">
+            <div class="hint">Category</div>
+            <div id="metaCategory">—</div>
+          </div>
+          <div class="kv">
+            <div class="hint">Version</div>
+            <div id="metaVersion">—</div>
+          </div>
+          <div class="hint">Tags</div>
+          <div id="metaTags" class="row"></div>
+          
+          <button id="copyNameBtn" class="btn secondary">Copy Name</button>
+          <button id="downloadSvgBtn" class="btn secondary">Download</button>
+        </div>
+
+        
+      </div>
+    </div>
+  </div>  <div id="toast" class="toast" role="status" aria-live="polite">Copied</div>  <script>
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    const state = {
+      baseUrl: localStorage.getItem('hugeicons_baseUrl') || 'https://api.hugeicons.com',
+      apiKey: localStorage.getItem('hugeicons_apiKey') ,
+      q: '',
+      category: '',
+      style: localStorage.getItem('hugeicons_style') || 'stroke',
+      page: Number(localStorage.getItem('hugeicons_page') || 1),
+      per_page: Number(localStorage.getItem('hugeicons_per') || 48),
+      sort: 'relevance',
+      total_pages: 1,
+      loading: false,
+    };
+
+    const els = {
+      grid: $('#grid'),
+      statusText: $('#statusText'),
+      pageInfo: $('#pageInfo'),
+      prevBtn: $('#prevBtn'),
+      nextBtn: $('#nextBtn'),
+      searchInput: $('#searchInput'),
+      categorySelect: $('#categorySelect'),
+      styleSelect: $('#styleSelect'),
+      perPageSelect: $('#perPageSelect'),
+      toast: $('#toast'),
+      settingsBtn: $('#settingsBtn'),
+      settingsPanel: $('#settingsPanel'),
+      baseUrl: $('#baseUrl'),
+      apiKey: $('#apiKey'),
+      saveSettings: $('#saveSettings'),
+      resetSettings: $('#resetSettings'),
+      overlay: $('#overlay'),
+      drawerTitle: $('#drawerTitle'),
+      drawerStyle: $('#drawerStyle'),
+      drawerPreview: $('#drawerPreview'),
+      metaName: $('#metaName'),
+      metaCategory: $('#metaCategory'),
+      metaVersion: $('#metaVersion'),
+      metaTags: $('#metaTags'),
+      copyNameBtn: $('#copyNameBtn'),
+      downloadSvgBtn: $('#downloadSvgBtn'),
+      closeDrawerBtn: $('#closeDrawerBtn'),
+      statusbars: $('#statusbars'),
+      pages: $('#pages'),
+    };
+
+    // Persist selections
+    function persist() {
+      localStorage.setItem('hugeicons_baseUrl', state.baseUrl);
+      localStorage.setItem('hugeicons_apiKey', state.apiKey);
+      localStorage.setItem('hugeicons_style', state.style);
+      localStorage.setItem('hugeicons_per', String(state.per_page));
+      localStorage.setItem('hugeicons_page', String(state.page));
+    }
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => els.toast.classList.remove('show'), 1800);
+    }
+
+    function setBusy(b) {
+      state.loading = b;
+      els.grid.setAttribute('aria-busy', b ? 'true' : 'false');
+      //els.searchInput.disabled = b;
+      els.categorySelect.disabled = b;
+      els.styleSelect.disabled = b;
+      els.perPageSelect.disabled = b;
+      els.prevBtn.disabled = b || state.page <= 1;
+      els.nextBtn.disabled = b || state.page >= state.total_pages;
+    }
+
+    async function fetchJSON(path, params) {
+      const url = new URL(state.baseUrl.replace(/\/+$/, '') + path);
+      if (params) Object.entries(params).forEach(([k, v]) => {
+        if (v !== undefined && v !== null && v !== '') url.searchParams.set(k, v);
+      });
+      const res = await fetch(url.toString(), {
+        headers: {
+          'Accept': 'application/json',
+          'x-api-key': state.apiKey,
+        }
+      });
+      if (!res.ok) {
+        let detail = '';
+        try { const j = await res.json(); detail = j?.message ? `: ${j.message}` : ''; } catch {}
+        throw new Error(`${res.status} ${res.statusText}${detail}`);
+      }
+      return res.json();
+    }
+
+    async function fetchSVG(name, style) {
+      const url = new URL(state.baseUrl.replace(/\/+$$/, '') + `/v1/icon/${encodeURIComponent(name)}/svg`);
+      url.searchParams.set('style', style || state.style || 'stroke');
+      const res = await fetch(url.toString(), {
+        headers: { 'Accept': 'image/svg+xml', 'x-api-key': state.apiKey }
+      });
+      if (!res.ok) {
+        // Try fallback to stroke if style variant unavailable
+        if (style && style !== 'stroke') {
+          return fetchSVG(name, 'stroke');
+        }
+        let msg = `${res.status} ${res.statusText}`;
+        try { const j = await res.json(); msg = j?.message || msg; } catch {}
+        throw new Error(msg);
+      }
+      return res.text();
+    }
+
+    const svgCache = new Map(); // key: name|style -> svg string
+
+    function cacheKey(name, style) { return `${name}|${style}`; }
+
+    // Lazy loader
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const card = entry.target;
+          observer.unobserve(card);
+          loadCardSVG(card);
+        }
+      });
+    }, { root: null, rootMargin: '120px', threshold: 0.1 });
+
+    async function loadCardSVG(card) {
+      const name = card.dataset.name;
+      const wrap = $('.svg-wrap', card);
+      const key = cacheKey(name, state.style);
+      let svg = svgCache.get(key);
+      try {
+        if (!svg) {
+          svg = await fetchSVG(name, state.style);
+          svgCache.set(key, svg);
+        }
+        wrap.innerHTML = svg;
+        // Ensure stroke/fill inherits color if needed
+        const svgEl = wrap.querySelector('svg');
+        if (svgEl) {
+          svgEl.setAttribute('aria-hidden', 'true');
+          svgEl.style.color = 'white';
+        }
+      } catch (err) {
+        wrap.innerHTML = `<div class="hint">No preview</div>`;
+      }
+    }
+
+    function renderSkeletonGrid(count=state.per_page) {
+      els.grid.innerHTML = '';
+      for (let i=0; i<count; i++) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <div class="svg-wrap"><div class="skeleton"></div></div>
+          <div class="name">Loading...</div>
+        `;
+        els.grid.appendChild(card);
+      }
+    }
+
+    function renderGrid(items) {
+      els.grid.innerHTML = '';
+      if (!items?.length) {
+        els.grid.innerHTML = `<div class="hint" style="padding:20px;">No icons found.</div>`;
+        return;
+      }
+      for (const icon of items) {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.dataset.name = icon.name;
+        card.innerHTML = `
+          <div class="svg-wrap"><div class="skeleton"></div></div>
+          <div class="name" title="${icon.name}">${icon.name}</div>
+
+        `;
+        card.addEventListener('click', (e) => {
+          const btn = e.target.closest('button');
+          openDrawer(icon.name);
+        });
+        els.grid.appendChild(card);
+        observer.observe(card);
+      }
+    }
+
+    async function copySVG(name) {
+      try {
+        const key = cacheKey(name, state.style);
+        let svg = svgCache.get(key);
+        if (!svg) {
+          svg = await fetchSVG(name, state.style);
+          svgCache.set(key, svg);
+        }
+        await navigator.clipboard.writeText(svg);
+        showToast(`SVG copied: ${name}`);
+      } catch (err) {
+        showToast(`Copy failed: ${err.message}`);
+      }
+    }
+
+    function updateStatus(text) {
+      els.statusbars.style.display = "block";
+      els.statusText.textContent = text;
+    }
+
+    function hideStatus(){
+      els.statusbars.style.display = "none";
+    }
+
+    function renderPages(){
+      els.pages.style.display = "flex";
+    }
+    function hidePages(){
+      els.pages.style.display = "none";
+    }
+
+    async function loadCategories() {
+      try {
+        const res = await fetchJSON('/v1/categories');
+        const cats = res?.data || [];
+        for (const c of cats) {
+          const opt = document.createElement('option');
+          opt.value = c.slug || c.name || '';
+          opt.textContent = c.name || c.slug;
+          els.categorySelect.appendChild(opt);
+        }
+      } catch (err) {
+        // Non-fatal for overall browsing
+        console.warn('Categories failed:', err);
+      }
+    }
+
+    async function searchAndRender() {
+      setBusy(true);
+      updateStatus('Loading icons...');
+      renderSkeletonGrid(Math.min(state.per_page, 24));
+      try {
+        const params = {
+          q: state.q,
+          category: state.category,
+          page: state.page,
+          per_page: state.per_page,
+          sort: state.sort,
+        };
+        const res = await fetchJSON('/v1/search', params);
+        const items = res?.data || [];
+        const meta = res?.meta || { page: 1, total_pages: 1, total: items.length, per_page: state.per_page };
+        state.total_pages = Math.max(1, Number(meta.total_pages || 1));
+        state.page = Number(meta.page || 1);
+        els.pageInfo.textContent = `Page ${state.page} of ${state.total_pages} — ${meta.total ?? items.length} total`;
+        els.prevBtn.disabled = state.page <= 1;
+        els.nextBtn.disabled = state.page >= state.total_pages;
+        renderGrid(items);
+        hideStatus()
+        if(state.total_pages > 1){
+          renderPages()
+        }else{
+          hidePages()
+        }
+      } catch (err) {
+        els.grid.innerHTML = `<div class="hint" style="padding:20px;color:#fca5a5">Error: ${err.message}</div>`;
+        els.pageInfo.textContent = `Error`;
+        updateStatus('Error loading icons');
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    async function openDrawer(name) {
+      els.overlay.classList.add('show');
+      els.overlay.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      // Seed
+      els.drawerTitle.textContent = name;
+      els.drawerStyle.textContent = state.style;
+      els.metaName.textContent = name;
+      els.metaCategory.textContent = '—';
+      els.metaVersion.textContent = '—';
+      els.metaTags.innerHTML = '';
+      els.drawerPreview.innerHTML = `<div class="skeleton" style="width:160px;height:160px;border-radius:16px;"></div>`;
+
+      try {
+        // Prefer details with style so svg included per schema
+        let details;
+        try {
+          details = await fetchJSON(`/v1/icon/${encodeURIComponent(name)}`, { style: state.style });
+        } catch {
+          // fallback without style
+          details = await fetchJSON(`/v1/icon/${encodeURIComponent(name)}`);
+        }
+        const icon = details?.data || {};
+        els.metaCategory.textContent = icon.category || '—';
+        els.metaVersion.textContent = icon.version || '—';
+        els.metaTags.innerHTML = (icon.tags.split(", ") || []).map(t => `<span class="tag">${t}</span>`).join('') || '<span class="hint">No tags</span>';
+
+        let svg = icon.svg;
+        if (!svg) {
+          const key = cacheKey(name, state.style);
+          svg = svgCache.get(key) || await fetchSVG(name, state.style);
+          svgCache.set(key, svg);
+        }
+        els.drawerPreview.innerHTML = svg;
+        const svgEl = $('svg', els.drawerPreview);
+        if (svgEl) svgEl.style.color = 'white';
+
+        // Wire copy/download with current svg
+        els.copyNameBtn.onclick = async () => {
+          await navigator.clipboard.writeText(name);
+          showToast('Name copied');
+        };
+        els.downloadSvgBtn.onclick = () => {
+          const blob = new Blob([svg], { type: 'image/svg+xml' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${name}-${state.style}.svg`;
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => {
+            URL.revokeObjectURL(a.href);
+            a.remove();
+          }, 50);
+        };
+      } catch (err) {
+        els.drawerPreview.innerHTML = `<div class="hint" style="color:#fca5a5">Failed to load: ${err.message}</div>`;
+      }
+    }
+
+    function closeDrawer() {
+      els.overlay.classList.remove('show');
+      els.overlay.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    // Event bindings
+    (function bind() {
+      let debounceTimer;
+      els.searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          state.q = els.searchInput.value.trim();
+          state.page = 1;
+          persist();
+          searchAndRender();
+        }, 300);
+      });
+      els.categorySelect.addEventListener('change', () => {
+        state.category = els.categorySelect.value;
+        state.page = 1;
+        persist();
+        searchAndRender();
+      });
+      els.styleSelect.addEventListener('change', () => {
+        state.style = els.styleSelect.value;
+        persist();
+        // Re-render current grid svgs with new style (clear cache for different style only if desired)
+        // We'll keep cache; just load the new style lazily
+        $$('.card', els.grid).forEach(card => {
+          const wrap = $('.svg-wrap', card);
+          wrap.innerHTML = `<div class="skeleton" style="width:56px;height:56px;"></div>`;
+          observer.observe(card); // trigger reload
+        });
+        updateStatus(`Style: ${state.style}`);
+      });
+      els.perPageSelect.addEventListener('change', () => {
+        state.per_page = Number(els.perPageSelect.value || 48);
+        state.page = 1;
+        persist();
+        searchAndRender();
+      });
+      els.prevBtn.addEventListener('click', () => {
+        if (state.page > 1) {
+          state.page -= 1;
+          persist();
+          searchAndRender();
+        }
+      });
+      els.nextBtn.addEventListener('click', () => {
+        if (state.page < state.total_pages) {
+          state.page += 1;
+          persist();
+          searchAndRender();
+        }
+      });
+
+      // Settings
+      els.settingsBtn.addEventListener('click', () => {
+        els.baseUrl.value = state.baseUrl;
+        els.apiKey.value = state.apiKey;
+        els.settingsPanel.classList.toggle('show');
+      });
+      els.saveSettings.addEventListener('click', () => {
+        state.baseUrl = els.baseUrl.value.trim() || state.baseUrl;
+        state.apiKey = els.apiKey.value.trim() || state.apiKey;
+        persist();
+        els.settingsPanel.classList.remove('show');
+        showToast('Settings saved');
+        // Reload with new settings
+        searchAndRender();
+      });
+      els.resetSettings.addEventListener('click', () => {
+        state.baseUrl = 'https://api.hugeicons.com';
+        state.apiKey = '';
+        persist();
+        els.baseUrl.value = state.baseUrl;
+        els.apiKey.value = state.apiKey;
+        showToast('Settings reset');
+      });
+
+      // Drawer
+      els.overlay.addEventListener('click', (e) => {
+        if (e.target === els.overlay) closeDrawer();
+      });
+      els.closeDrawerBtn.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (els.overlay.classList.contains('show')) {
+            closeDrawer();
+          } else if (els.settingsPanel.classList.contains('show')) {
+            els.settingsPanel.classList.remove('show');
+          }
+        }
+      });
+    })();
+
+    // Init
+    (async function init() {
+      // Seed UI with state
+      els.searchInput.value = state.q;
+      els.categorySelect.value = state.category;
+      els.styleSelect.value = state.style;
+      els.perPageSelect.value = String(state.per_page);
+
+      await loadCategories();
+      await searchAndRender();
+    })();
+  </script></body>
+</html>
